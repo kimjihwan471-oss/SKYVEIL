@@ -11,16 +11,16 @@ service cloud.firestore {
       allow create: if
         request.resource.data.keys().hasAll([
           'stageName', 'field', 'motivation', 'experience',
-          'contact', 'portfolio', 'status', 'interviewAt', 'createdAt'
+          'contact', 'hasOC', 'portfolio', 'status', 'interviewAt', 'createdAt'
         ]) &&
         request.resource.data.keys().hasOnly([
           'stageName', 'field', 'motivation', 'experience',
-          'contact', 'portfolio', 'status', 'interviewAt', 'createdAt'
+          'contact', 'hasOC', 'portfolio', 'status', 'interviewAt', 'createdAt'
         ]) &&
         request.resource.data.stageName is string &&
         request.resource.data.stageName.size() > 0 &&
         request.resource.data.stageName.size() <= 50 &&
-        request.resource.data.field in ['BJ·스트리머', '보컬', '댄서', '크리에이터', '편집자', '매니저'] &&
+        request.resource.data.field in ['BJ·스트리머', '보컬', '크리에이터', '편집자'] &&
         request.resource.data.motivation is string &&
         request.resource.data.motivation.size() > 0 &&
         request.resource.data.motivation.size() <= 3000 &&
@@ -30,6 +30,7 @@ service cloud.firestore {
         request.resource.data.contact is string &&
         request.resource.data.contact.size() > 0 &&
         request.resource.data.contact.size() <= 150 &&
+        request.resource.data.hasOC in ['있음', '없음'] &&
         request.resource.data.portfolio is string &&
         request.resource.data.portfolio.size() <= 500 &&
         request.resource.data.status == '접수' &&
